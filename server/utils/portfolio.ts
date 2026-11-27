@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3'
 import type { KiteConnect } from 'kiteconnect'
-import type { Exchange, IgnoredHolding, PortfolioItem } from '../../shared/types'
+import type { Exchange, HoldingView, IgnoredHolding, PortfolioItem } from '../../shared/types'
 import type { InstrumentInfo } from './instruments'
 import type { UserPortfolio } from './portfolio-config'
 
@@ -15,6 +15,8 @@ export interface HoldingRow {
   t1_quantity?: number
   used_quantity?: number
   last_price: number
+  /** Previous day's close. */
+  close_price?: number
   average_price: number
   pnl: number
   day_change_percentage: number
@@ -25,6 +27,7 @@ export type InstrumentLookup = (exchange: Exchange, symbol: string) => Instrumen
 export interface BuiltPortfolio {
   items: PortfolioItem[]
   ignored: { count: number, value: number, holdings: IgnoredHolding[] }
+  holdings: HoldingView[]
   totalValue: number
 }
 
@@ -99,8 +102,35 @@ export function buildPortfolio(portfolio: UserPortfolio, holdings: HoldingRow[],
     })
     .sort((a, b) => b.value - a.value)
 
+  const nameOf = new Map<HoldingRow, string>()
+  for (const cfg of portfolio.holdings) {
+    const h = (cfg.isin && byIsin.get(cfg.isin)) || bySymbol.get(cfg.symbol)
+    if (h) nameOf.set(h, cfg.name)
+  }
+  const views: HoldingView[] = holdings
+    .filter(h => heldQty(h) > 0)
+    .map((h) => {
+      // Fall back to the day's % change when Kite omits the previous close.
+      const close = h.close_price && h.close_price > 0
+        ? h.close_price
+        : h.last_price > 0 && Number.isFinite(h.day_change_percentage) ? h.last_price / (1 + h.day_change_percentage / 100) : null
+      return {
+        symbol: h.tradingsymbol,
+        exchange: (h.exchange === 'BSE' ? 'BSE' : 'NSE') as Exchange,
+        name: nameOf.get(h) ?? null,
+        inPortfolio: matched.has(h),
+        qty: heldQty(h),
+        t1Qty: h.t1_quantity || 0,
+        avgPrice: h.average_price || 0,
+        ltp: h.last_price || 0,
+        closePrice: close,
+      }
+    })
+    .sort((a, b) => a.symbol.localeCompare(b.symbol))
+
   return {
     items,
+    holdings: views,
     totalValue,
     ignored: {
       count: ignoredHoldings.length,

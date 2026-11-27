@@ -14,6 +14,7 @@ const portfolio: PortfolioResponse = {
   portfolioName: 'Core', items, totalValue: 1000, availableCash: 5000, fetchedAt: '2026-11-27T04:00:00.000Z',
   market: { open: true, label: 'Open' }, tradingAllowed: true,
   ignored: { count: 1, value: 4000, holdings: [{ symbol: 'SBIN', exchange: 'NSE', qty: 5, sellableQty: 5, price: 800, value: 4000 }] },
+  holdings: [],
 }
 const plan: RebalancePlan = {
   lines: [

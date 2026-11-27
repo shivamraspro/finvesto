@@ -7,6 +7,7 @@ export default defineEventHandler(async (event): Promise<PortfolioResponse> => {
     portfolioName: portfolio.name,
     items: built.items,
     ignored: built.ignored,
+    holdings: built.holdings,
     totalValue: built.totalValue,
     availableCash,
     fetchedAt: new Date().toISOString(),

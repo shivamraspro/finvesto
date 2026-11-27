@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import type { PortfolioResponse } from '#shared/types'
 import type { HoldingsSort } from '~/utils/holdings-sort'
 
 const route = useRoute()
 const router = useRouter()
-const { $api } = useNuxtApp()
 
-const { data, status, error, refresh } = await useAsyncData('portfolio', () => $api<PortfolioResponse>('/api/portfolio'))
+const { data, status, error, refresh } = await usePortfolio()
 const { result, settings, priceOverrides } = useRebalancePlan(data)
 const execution = useExecution()
+// Live prices every 5 s; paused while the run drawer is open so the run's view stays put.
+useLivePrices(data, () => execution.open.value)
 
 const refreshing = computed(() => status.value === 'pending')
 const activeRun = computed(() => Boolean(execution.run.value && execution.run.value.stage !== 'done'))

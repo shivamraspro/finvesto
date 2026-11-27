@@ -21,6 +21,12 @@ export default defineNuxtConfig({
     },
   },
 
+  // Dark by default on every page (login included); the header toggle still switches and remembers.
+  colorMode: {
+    preference: 'dark',
+    fallback: 'dark',
+  },
+
   // Bundle every icon the app uses; never fetch icons from api.iconify.design at runtime.
   icon: {
     clientBundle: { scan: true },

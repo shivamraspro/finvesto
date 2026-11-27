@@ -30,6 +30,6 @@ export function formatPct(value: number | null | undefined, opts: { signed?: boo
 }
 
 /** 10:42 IST */
-export function formatTimeIST(iso: string | Date): string {
-  return new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date(iso)) + ' IST'
+export function formatTimeIST(iso: string | Date, seconds = false): string {
+  return new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', ...(seconds ? { second: '2-digit' } : {}), hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date(iso)) + ' IST'
 }

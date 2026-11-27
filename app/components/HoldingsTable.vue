@@ -87,7 +87,7 @@ const columns = computed<Column[]>(() => [
   { key: 'qty', align: 'right', width: '7%' },
   { key: 'price', align: 'right', width: '10%' },
   { key: 'value', align: 'right', width: '15%', hint: 'now %' },
-  { key: 'allocation', align: 'left', width: '25%', hint: 'target ₹ · %' },
+  { key: 'allocation', align: 'right', width: '25%', hint: 'target ₹ · %' },
   { key: 'drift', align: 'right', width: '8%' },
   ...(showPlan.value
     ? [{ key: 'trade', align: 'right', width: '11%', class: 'border-l border-default' }, { key: 'after', align: 'right', width: '8%' }] as Column[]
@@ -159,8 +159,8 @@ function flipDir() {
             {{ formatINR(item.value) }}
             <span class="inline-block w-12 text-xs text-muted">{{ formatPct(item.currentPct) }}</span>
           </td>
-          <td>
-            <div class="flex items-center gap-3">
+          <td class="text-right">
+            <div class="flex items-center justify-end gap-3">
               <AllocationBullet
                 :current="item.currentPct"
                 :target="item.target"

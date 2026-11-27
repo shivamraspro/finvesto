@@ -49,10 +49,29 @@ export interface IgnoredHolding {
   value: number
 }
 
+/** One Kite holding as shown on the holdings page (every holding, in the plan or not). */
+export interface HoldingView {
+  symbol: string
+  exchange: Exchange
+  /** Name from portfolio.yaml when the holding is in the plan. */
+  name: string | null
+  inPortfolio: boolean
+  /** Settled + T1. */
+  qty: number
+  t1Qty: number
+  avgPrice: number
+  /** Kite's last traded price. */
+  ltp: number
+  /** Previous day's close, for the day's change. */
+  closePrice: number | null
+}
+
 export interface PortfolioResponse {
   portfolioName: string
   items: PortfolioItem[]
   ignored: { count: number, value: number, holdings: IgnoredHolding[] }
+  /** Every holding with quantity, for the holdings page. */
+  holdings: HoldingView[]
   /** Value of holdings that match the configured portfolio. */
   totalValue: number
   /** Equity margin available in Kite (`margins.equity.net`), null if unavailable. */
