@@ -1,0 +1,22 @@
+# Copy to portfolio.yaml (gitignored) and edit.
+#
+# Top-level keys are Kite user IDs. Only these users can log in, and each
+# sees only their own portfolio. Targets are percentages and must add up to 100.
+#
+# Holdings are matched by `isin` when given, otherwise by `symbol` (the Kite
+# tradingsymbol). Holdings that match nothing here are ignored.
+
+AB1234:
+  name: Core
+  holdings:
+    - { name: Infosys, symbol: INFY, exchange: NSE, target: 20, isin: INE009A01021 }
+    - { name: HDFC Bank, symbol: HDFCBANK, exchange: NSE, target: 20 }
+    - { name: ITC, symbol: ITC, exchange: NSE, target: 15 }
+    - { name: Titan, symbol: TITAN, exchange: NSE, target: 15 }
+    - { name: Larsen & Toubro, symbol: LT, exchange: NSE, target: 15 }
+    - { name: Nippon India Nifty BeES, symbol: NIFTYBEES, exchange: NSE, target: 15 }
+
+# CD5678:
+#   name: Family
+#   holdings:
+#     - { name: ..., symbol: ..., exchange: NSE, target: 100 }

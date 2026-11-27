@@ -1,0 +1,25 @@
+# docker compose up -d --build
+# Needs .env (see .env.example) with FINVESTO_DOMAIN set, and ./portfolio.yaml.
+services:
+  app:
+    build: .
+    env_file: .env
+    volumes:
+      - ./portfolio.yaml:/config/portfolio.yaml:ro
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      FINVESTO_DOMAIN: ${FINVESTO_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [app]
+    restart: unless-stopped
+
+volumes:
+  caddy_data:

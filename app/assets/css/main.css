@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Figures line up in columns everywhere. */
+body {
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
